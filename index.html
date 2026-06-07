@@ -9,7 +9,6 @@
 
 <style>
 
-/* ===== GLOBAL ===== */
 body{
     margin:0;
     font-family:'Cairo',sans-serif;
@@ -18,7 +17,7 @@ body{
     overflow-x:hidden;
 }
 
-/* ===== BACKGROUND LIGHT (خفيف مش مزعج) ===== */
+/* ===== LIGHT BACKGROUND ===== */
 body::before{
     content:"";
     position:fixed;
@@ -43,7 +42,7 @@ body::after{
     opacity:0.2;
 }
 
-/* ===== TOP ===== */
+/* ===== TOPBAR ===== */
 .topbar{
     padding:18px 25px;
     background:rgba(0,0,0,0.6);
@@ -88,10 +87,6 @@ body::after{
     text-shadow:0 0 15px rgba(212,175,55,0.4);
 }
 
-.hero p{
-    opacity:0.8;
-}
-
 /* ===== BUTTON ===== */
 .btn{
     display:inline-block;
@@ -102,14 +97,12 @@ body::after{
     border-radius:8px;
     font-weight:bold;
     cursor:pointer;
-    position:relative;
-    overflow:hidden;
     transition:0.3s;
 }
 
 .btn:hover{
-    transform:scale(1.05);
-    box-shadow:0 0 20px rgba(212,175,55,0.5);
+    transform:scale(1.08);
+    box-shadow:0 0 20px rgba(212,175,55,0.6);
 }
 
 /* ===== PLAYER ===== */
@@ -129,10 +122,31 @@ body::after{
     box-shadow:0 0 30px rgba(0,0,0,0.6);
 }
 
-iframe{
+.player iframe{
     width:100%;
     height:100%;
     border:none;
+}
+
+/* ===== CONTROLS ===== */
+.controls{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.ctrl-btn{
+    padding:8px 12px;
+    background:#d4af37;
+    color:#000;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.ctrl-btn:hover{
+    transform:scale(1.05);
 }
 
 /* ===== CHANNELS ===== */
@@ -151,7 +165,6 @@ iframe{
     padding:20px;
 }
 
-/* CARD */
 .card{
     background:rgba(255,255,255,0.04);
     border:1px solid rgba(255,255,255,0.08);
@@ -165,14 +178,12 @@ iframe{
     backdrop-filter:blur(8px);
 }
 
-/* hover premium glow */
 .card:hover{
-    transform:translateY(-8px) scale(1.05);
+    transform:translateY(-10px) scale(1.08);
     border-color:#d4af37;
-    box-shadow:0 0 25px rgba(212,175,55,0.25);
+    box-shadow:0 0 30px rgba(212,175,55,0.5);
 }
 
-/* shine effect */
 .card::before{
     content:"";
     position:absolute;
@@ -180,7 +191,7 @@ iframe{
     left:-80%;
     width:50%;
     height:100%;
-    background:linear-gradient(to right,transparent,rgba(255,255,255,0.08),transparent);
+    background:linear-gradient(to right,transparent,rgba(255,255,255,0.12),transparent);
     transform:skewX(-20deg);
 }
 
@@ -199,6 +210,25 @@ iframe{
     color:#d4af37;
 }
 
+/* SCROLL TOP */
+.scroll-top{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:45px;
+    height:45px;
+    background:#d4af37;
+    color:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:bold;
+    border-radius:50%;
+    cursor:pointer;
+    z-index:9999;
+}
+
 </style>
 </head>
 
@@ -212,64 +242,62 @@ iframe{
 <div class="hero">
     <div class="hero-content">
         <h1>🔥 LIVE SPORTS HD</h1>
-        <p>مشاهدة القنوات الرياضية بجودة عالية وتجربة احترافية</p>
         <div class="btn" onclick="scrollToPlayer()">▶ دخول المشاهدة</div>
     </div>
 </div>
 
 <!-- PLAYER -->
 <div class="player-box" id="playerBox">
-    <div class="player">
+
+    <div class="player" id="playerContainer">
         <iframe id="player" src="https://dlhd.pk/player/stream-91.php"></iframe>
     </div>
+
+    <div class="controls">
+        <div class="ctrl-btn" onclick="toggleFullscreen()">⛶ تكبير / تصغير</div>
+    </div>
+
 </div>
 
 <div class="section-title">📺 قنوات beIN SPORTS</div>
 
-<!-- CHANNELS -->
 <div class="channels">
 
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-91.php')">
-        <div class="num">1</div> beIN 1
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-92.php')">
-        <div class="num">2</div> beIN 2
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-93.php')">
-        <div class="num">3</div> beIN 3
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-94.php')">
-        <div class="num">4</div> beIN 4
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-95.php')">
-        <div class="num">5</div> beIN 5
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-96.php')">
-        <div class="num">6</div> beIN 6
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-97.php')">
-        <div class="num">7</div> beIN 7
-    </div>
-
-    <div class="card" onclick="play('https://dlhd.pk/player/stream-98.php')">
-        <div class="num">8</div> beIN 8
-    </div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-91.php')"><div class="num">1</div> beIN 1</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-92.php')"><div class="num">2</div> beIN 2</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-93.php')"><div class="num">3</div> beIN 3</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-94.php')"><div class="num">4</div> beIN 4</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-95.php')"><div class="num">5</div> beIN 5</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-96.php')"><div class="num">6</div> beIN 6</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-97.php')"><div class="num">7</div> beIN 7</div>
+    <div class="card" onclick="play('https://dlhd.pk/player/stream-98.php')"><div class="num">8</div> beIN 8</div>
 
 </div>
 
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
 <script>
 
+const player = document.getElementById("player");
+const container = document.getElementById("playerContainer");
+
+/* CHANGE CHANNEL (fixed reload bug) */
 function play(url){
-    document.getElementById("player").src = url;
+    player.src = "";
+    setTimeout(()=>player.src = url,100);
     document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
 }
 
+/* REAL FULLSCREEN FIX */
+function toggleFullscreen(){
+    if (!document.fullscreenElement) {
+        container.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+/* SCROLL */
 function scrollToPlayer(){
     document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
 }
